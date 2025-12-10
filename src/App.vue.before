@@ -1,0 +1,94 @@
+<script setup lang="ts">
+// import { ref } from 'vue'
+
+// const count = ref(0)
+</script>
+
+<template>
+  <div id="app">
+    <!-- <h1>You did it!</h1>
+    <button @click="count++">You clicked me {{ count }} times.</button> -->
+    <div id="ui-box">
+      <img id="myImage" src="/image/ui/major-profile.png" />
+      <!-- <img id="myImage" src="/image/ui/major-profile.png" /> -->
+    </div>
+    <div id="top-ui-box">
+      <img id="myImage" src="/image/ui/major-profile.png" />
+      <!-- <img id="myImage" src="/image/ui/major-profile.png" /> -->
+    </div>
+  </div>
+</template>
+
+<style>
+/* 全局重置，必须不加 scoped */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+</style>
+
+<style scoped>
+/* 注意：scoped 会让样式只作用于当前组件，但背景通常要设在根元素 */
+#app {
+  min-height: 100vh;
+  background-image: url('/image/bg.png'); /* ← 关键：从 public 目录引用 */
+  background-size: cover; /* 覆盖整个容器 */
+  background-position: left top;
+  background-repeat: no-repeat;
+  /* display: flex; */
+  /* flex-direction: column;
+  align-items: center;
+  justify-content: center; */
+  color: white; /* 如果背景暗，文字设为白色 */
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.7); /* 增强文字可读性 */
+}
+
+#myImage {
+  position: relative;
+  width: 30vw; /* 使用视窗宽度的百分比 */
+  height: auto; /* 保持宽高比 */
+  border: 2px solid #00ef3c;
+}
+
+#ui-box {
+  position: relative;
+
+  top: 2rem;
+  left: 1rem;
+
+  border: 2px solid #007bff; /* 宽度 + 样式 + 颜色 */
+}
+
+#top-ui-box {
+  position: relative;
+
+  top: 1rem;
+  right: 3rem;
+
+  border: 2px solid #007bff; /* 宽度 + 样式 + 颜色 */
+}
+
+.image-button {
+  /* 设置按钮大小 */
+  width: 200px;
+  height: 100px;
+
+  /* 设置背景图片 */
+  background-image: url('/image/ui/major-profile.png');
+  background-size: cover; /* 确保背景图片覆盖整个按钮区域 */
+  background-position: center; /* 图片居中显示 */
+  background-repeat: no-repeat; /* 防止背景图片重复 */
+
+  /* 其他样式 */
+  border: none; /* 移除默认边框 */
+  color: white; /* 文字颜色 */
+  font-size: 16px; /* 字体大小 */
+  cursor: pointer; /* 改变鼠标悬停时的指针样式 */
+}
+</style>
